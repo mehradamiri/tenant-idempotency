@@ -1,0 +1,54 @@
+{
+  "name": "tenant-idempotency",
+  "version": "0.1.0",
+  "description": "Tenant-scoped idempotency keys for Node.js — exactly-once request processing with pluggable storage (in-memory, Redis, Postgres) and zero runtime dependencies.",
+  "keywords": [
+    "idempotency",
+    "idempotency-key",
+    "exactly-once",
+    "deduplication",
+    "multi-tenant",
+    "retry",
+    "middleware",
+    "express"
+  ],
+  "license": "MIT",
+  "author": "mehradamiri",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mehradamiri/tenant-idempotency.git"
+  },
+  "homepage": "https://github.com/mehradamiri/tenant-idempotency#readme",
+  "bugs": "https://github.com/mehradamiri/tenant-idempotency/issues",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}
