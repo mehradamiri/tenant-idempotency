@@ -1,5 +1,10 @@
 # tenant-idempotency
 
+[![CI](https://github.com/mehradamiri/tenant-idempotency/actions/workflows/ci.yml/badge.svg)](https://github.com/mehradamiri/tenant-idempotency/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/tenant-idempotency.svg)](https://www.npmjs.com/package/tenant-idempotency)
+[![node](https://img.shields.io/node/v/tenant-idempotency.svg)](https://nodejs.org)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+
 **Stop double-charging your users.** Tenant-scoped idempotency keys for Node.js — retried or duplicated requests (payments, invoices, webhooks) execute **exactly once**, and duplicates get the original response back. Zero runtime dependencies.
 
 ```bash
@@ -143,6 +148,10 @@ interface StorageAdapter {
 
 `complete`/`release` must be no-ops (returning `false`) when `token` no longer owns the key.
 
+## Contributing
+
+Issues and pull requests are welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md) for the development workflow and adapter-writing guidelines. Security issues should be reported privately per [SECURITY.md](./SECURITY.md). Release history lives in the [CHANGELOG](./CHANGELOG.md).
+
 ## License
 
-MIT
+[MIT](./LICENSE)
